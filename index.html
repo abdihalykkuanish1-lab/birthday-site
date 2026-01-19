@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Туған күніңмен, Нұрдана! 🌸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:radial-gradient(circle at top,#0b1220 0%,#05070f 60%,#02030a 100%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+    .screen{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .8s ease,transform .8s ease}
+    .hidden{opacity:0;pointer-events:none;transform:scale(.98)}
+
+    /* ===== FIRST SCREEN: BAISHECHEK (Snowdrop) ===== */
+    .scene{position:relative;width:min(92vw,900px);aspect-ratio:16/9;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+    .soil{position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(180deg,#102415,#06110a)}
+
+    .stem{position:absolute;bottom:30%;left:50%;width:10px;height:35%;background:linear-gradient(180deg,#4caf50,#1b5e20);border-radius:10px;transform-origin:bottom center;animation:grow 2.4s cubic-bezier(.22,.61,.36,1) forwards}
+    .stem{transform:scaleY(0)}
+    @keyframes grow{to{transform:scaleY(1)}}
+
+    .snowdrop{position:absolute;left:50%;bottom:60%;width:120px;height:120px;transform:translateX(-50%) scale(0);animation:pop 1.6s ease-out 1.8s forwards}
+    @keyframes pop{to{transform:translateX(-50%) scale(1)}}
+
+    .petal{position:absolute;width:40px;height:60px;background:linear-gradient(180deg,#ffffff,#dff3ff);border-radius:50%}
+    .petal.p1{left:40px;top:0}
+    .petal.p2{left:10px;top:20px}
+    .petal.p3{left:70px;top:20px}
+    .center{position:absolute;left:48px;top:38px;width:24px;height:24px;background:#c8ff7a;border-radius:50%}
+
+    .hint{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);color:#ffb3d1;letter-spacing:.2em;font-size:12px;opacity:.8;animation:pulse 1.6s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+    /* ===== SECOND SCREEN ===== */
+    #second{background:linear-gradient(180deg,#120a1f 0%,#070510 100%)}
+    .headline{font-size:clamp(36px,6vw,72px);margin-bottom:16px;text-shadow:0 8px 30px rgba(255,0,128,.25)}
+    .cake{font-size:clamp(90px,20vw,180px);filter:drop-shadow(0 10px 20px rgba(0,0,0,.4));margin:10px 0 20px;animation:float 3s ease-in-out infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .btn{padding:14px 28px;border-radius:999px;border:1px solid #ff7ab5;background:linear-gradient(135deg,#ff7ab5,#ff3d81);color:#fff;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 12px 30px rgba(255,61,129,.35)}
+
+    /* ===== THIRD SCREEN ===== */
+    #third{background:linear-gradient(180deg,#0b0b1a 0%,#020208 100%)}
+    .card{position:relative;width:min(92vw,860px);padding:clamp(20px,4vw,36px);border-radius:18px;background:linear-gradient(180deg,#f8f4ea 0%,#efe7d3 100%);color:#2b2b2b;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+    .card:before{content:"";position:absolute;inset:0;border-radius:18px;background:repeating-linear-gradient(45deg,rgba(0,0,0,.03),rgba(0,0,0,.03) 2px,rgba(255,255,255,.02) 2px,rgba(255,255,255,.02) 6px);pointer-events:none}
+    .big-140{position:absolute;right:16px;bottom:10px;font-size:clamp(96px,18vw,180px);font-weight:900;color:rgba(0,0,0,.15);letter-spacing:.06em;z-index:0}
+    .wish{position:relative;z-index:1;line-height:1.6;font-size:clamp(16px,2.4vw,22px)}
+  </style>
+</head>
+<body>
+  <!-- FIRST SCREEN: BAISHECHEK -->
+  <section id="first" class="screen">
+    <div class="scene" id="scene">
+      <div class="soil"></div>
+      <div class="stem"></div>
+      <div class="snowdrop">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="center"></div>
+      </div>
+      <div class="hint">TAP / CLICK</div>
+    </div>
+  </section>
+
+  <!-- SECOND SCREEN -->
+  <section id="second" class="screen hidden">
+    <div style="text-align:center">
+      <div class="headline">Туған күніңмен! 🎉</div>
+      <div class="cake">🎂</div>
+      <button class="btn" id="toWish">CLICK</button>
+    </div>
+    <!-- Yebbas Heartbreak (user requested) -->
+    <audio id="music" preload="auto" src="https://cdn.pixabay.com/download/audio/2022/10/31/audio_0a8a6d8a38.mp3?filename=romantic-piano-112191.mp3"></audio>
+  </section>
+
+  <!-- THIRD SCREEN -->
+  <section id="third" class="screen hidden">
+    <div class="card">
+      <div class="big-140">140</div>
+      <div class="wish">
+        <strong>Нұрдана туған күніңмен шын жүректен құттықтаймын!</strong><br/>
+        Өмірің бақытқа толы болып, көретіннің тек қана қуаныш болсын. <br/>
+        Ата-анаңның үмітін ақтап, ҰБТ-дан жақсы балл жинап, жақсы мамандық иесі бол. <br/>
+        Ауырма. Шаршама. 💖
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const first=document.getElementById('first');
+    const second=document.getElementById('second');
+    const third=document.getElementById('third');
+    const music=document.getElementById('music');
+    const scene=document.getElementById('scene');
+
+    scene.addEventListener('click',()=>{first.classList.add('hidden');second.classList.remove('hidden');music.currentTime=0;music.play().catch(()=>{})});
+    document.getElementById('toWish').addEventListener('click',()=>{second.classList.add('hidden');third.classList.remove('hidden')});
+  </script>
+</body>
+</html>
